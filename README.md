@@ -1,6 +1,6 @@
 # k-realtime-rtmp
 
-K0555 · 推流协议 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0555 · 推流协议 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 RTMP 推流消息分块封装：校验发布态、媒体类型（Audio=8/Video=9/Data=18）、单调时间戳与块大小 128..65536 切片计数。
 
@@ -11,7 +11,7 @@ RTMP 推流消息分块封装：校验发布态、媒体类型（Audio=8/Video=9
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import realtime_rtmp;`：
 
 ```sh
-k add kense-labs/k-realtime-rtmp --version "^0.1.0"
+k add kense-labs/k-realtime-rtmp --version "^0.1.1"
 k lock
 k audit
 ```
