@@ -1,6 +1,6 @@
 namespace realtime_rtmp;
 import std;
-import .internal.core;
+import .internal.realtime_rtmp_core;
 
 struct RtmpPublisher {
     publishing: bool = false,
@@ -32,13 +32,13 @@ fn send_media(st: RtmpPublisher&, msg_type: i64, ts_ms: i64, payload_len: i64) -
     if !st.publishing {
         return SendResult { ok: false, rc: 1, total_sent: st.bytes_sent, .. };
     }
-    if st.chunk_size < 128 || st.chunk_size > 65536 || !core::valid_msg_type(msg_type) || payload_len <= 0 {
+    if st.chunk_size < 128 || st.chunk_size > 65536 || !realtime_rtmp_core::valid_msg_type(msg_type) || payload_len <= 0 {
         return SendResult { ok: false, rc: 2, total_sent: st.bytes_sent, .. };
     }
     if ts_ms < st.last_ts_ms {
         return SendResult { ok: false, rc: 3, total_sent: st.bytes_sent, .. };
     }
-    let chunks = core::ceil_div(payload_len, st.chunk_size);
+    let chunks = realtime_rtmp_core::ceil_div(payload_len, st.chunk_size);
     st.last_ts_ms = ts_ms;
     st.bytes_sent += payload_len;
     return SendResult { ok: true, rc: 0, chunks_emitted: chunks, total_sent: st.bytes_sent };
