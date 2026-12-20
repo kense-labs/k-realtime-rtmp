@@ -21,5 +21,12 @@ fn main() {
     // 03: script metadata (18) replay
     let r3 = realtime_rtmp::send_media(pub, 18, 60, 256);
     assert(r3.ok && r3.chunks_emitted == 2);
+    // diagnostic coverage
+    assert(realtime_rtmp::rtmp_diagnostic(0) == "ok");
+    assert(realtime_rtmp::rtmp_diagnostic(1) == "rtmp_not_in_publishing_state");
+    assert(realtime_rtmp::rtmp_diagnostic(2) == "invalid_chunk_size_or_msg_type");
+    assert(realtime_rtmp::rtmp_diagnostic(3) == "non_monotonic_media_timestamp");
+    assert(realtime_rtmp::rtmp_diagnostic(99) == "unknown_rtmp_error");
+    assert(realtime_rtmp::rtmp_diagnostic(-1) == "unknown_rtmp_error");
     print("E2E OK");
 }
