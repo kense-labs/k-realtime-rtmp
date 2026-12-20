@@ -1,0 +1,8 @@
+{
+  "scope": "RTMP 推流消息分块封装：校验发布态、媒体类型（Audio=8/Video=9/Data=18）、单调时间戳与块大小 128..65536 切片计数。",
+  "domain": "推流态、消息类型、时间戳单调/回退、块大小边界及载荷字节数组合。",
+  "mutant": [
+    "ts_ms < st.last_ts_ms",
+    "ts_ms <= st.last_ts_ms"
+  ]
+}
