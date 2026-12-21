@@ -16,11 +16,11 @@ struct SendResult {
     total_sent:     i64  = 0,
 }
 
-fn new_publisher(chunk_size: i64, publishing: bool) -> RtmpPublisher {
+inline fn new_publisher(chunk_size: i64, publishing: bool) -> RtmpPublisher {
     return RtmpPublisher { publishing: publishing, chunk_size: chunk_size, last_ts_ms: 0, bytes_sent: 0 };
 }
 
-fn rtmp_diagnostic(rc: i64) -> const u8[:] {
+inline fn rtmp_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "rtmp_not_in_publishing_state"; }
     if rc == 2 { return "invalid_chunk_size_or_msg_type"; }
@@ -28,7 +28,7 @@ fn rtmp_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_rtmp_error";
 }
 
-fn send_media(st: RtmpPublisher&, msg_type: i64, ts_ms: i64, payload_len: i64) -> SendResult {
+inline fn send_media(st: RtmpPublisher&, msg_type: i64, ts_ms: i64, payload_len: i64) -> SendResult {
     if !st.publishing {
         return SendResult { ok: false, rc: 1, total_sent: st.bytes_sent, .. };
     }
